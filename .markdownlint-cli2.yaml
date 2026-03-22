@@ -1,0 +1,30 @@
+# Fix any fixable errors
+fix: true
+
+config:
+    # We have monitors wider than 1024 pixels now...
+    line-length: false
+
+# Ignore files referenced by .gitignore (only valid at root)
+gitignore: true
+
+# Define glob expressions to ignore
+ignores:
+    # Ignore everything that's a raw prompt to LLM
+    - docs/sessions/*.md
+
+# Disable banner message on stdout (only valid at root)
+noBanner: true
+
+# Allow inline configuration in markdown files
+noInlineConfig: true
+
+# Disable progress on stdout (only valid at root)
+noProgress: true
+
+# Use a specific formatter (only valid at root)
+outputFormatters:
+    - - markdownlint-cli2-formatter-default
+
+# Show found files on stdout (only valid at root)
+showFound: true

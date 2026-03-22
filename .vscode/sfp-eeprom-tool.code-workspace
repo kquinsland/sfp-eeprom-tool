@@ -1,0 +1,29 @@
+{
+    "folders": [
+        {
+            "path": ".."
+        }
+    ],
+    "settings": {
+        "cSpell.words": [
+            "Broadex",
+            "cdetect",
+            "cdump",
+            "ctransfer",
+            "EEPROM",
+            "Finisar",
+            "FTLX",
+            "hidraw",
+            "ichib",
+            "LVTTL",
+            "PETG",
+            "prek",
+            "QSFP",
+            "Saleae",
+            "sfpw",
+            "sigrok",
+            "ubnt",
+            "vitaminmoo"
+        ]
+    }
+}

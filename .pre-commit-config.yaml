@@ -1,0 +1,57 @@
+# Note: use prek: https://prek.j178.dev/
+---
+repos:
+    # Standard fille formatting / hygiene
+    - repo: https://github.com/pre-commit/pre-commit-hooks
+      # See: https://github.com/pre-commit/pre-commit-hooks/releases
+      rev: v6.0.0
+      hooks:
+          - id: trailing-whitespace
+          - id: end-of-file-fixer
+          - id: check-yaml
+          # The json format/linter/fixer does not like jsonc/json5 like the VS code stuff
+          - id: check-json
+            exclude: |
+                (?x)^(
+                    ^.vscode/.*\.json
+                )$
+          - id: pretty-format-json
+            exclude: |
+                (?x)^(
+                    ^.vscode/.*\.json
+                )$
+            args:
+                - --autofix
+                # Note: this hook does not honor the .editorconfig value so
+                #   they need to be kept in sync manually
+                - --indent=4
+                # Do not convert extended unicode characters to escape sequences
+                - --no-ensure-ascii
+
+    # Fix any markdown issues w/ the rendered docs
+    - repo: https://github.com/DavidAnson/markdownlint-cli2
+      rev: v0.21.0
+      hooks:
+          - id: markdownlint-cli2
+
+    - repo: https://github.com/astral-sh/ruff-pre-commit
+      rev: v0.15.5
+      hooks:
+          # Lint, fixing what can be automatically fixed
+          - id: ruff-check
+            args: [--fix]
+          # Format to ensure consistent style
+          - id: ruff-format
+
+    # Meta / Docs ... etc
+    ##
+    - repo: https://github.com/woodruffw/zizmor-pre-commit
+      # Zizmor version.
+      rev: v1.22.0
+      hooks:
+          - id: zizmor
+
+    - repo: https://github.com/ericmjl/webp-pre-commit
+      rev: v0.0.12
+      hooks:
+          - id: convert-to-webp
